@@ -7,6 +7,16 @@
   <language>ko</language>
   <atom:link href="https://vackam.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>15311 약 팔기</title>
+    <link>https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/15311 약 팔기.html</link>
+    <guid isPermaLink="true">https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/15311 약 팔기.html</guid>
+    <pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ps</category>
+    <category>백준</category>
+    <category>단계별로_풀어보기</category>
+    <description>서론 | https://acmicpc.net/problem/15311 1,000,000까지 모든 수를 만들 수 있는 배열을 구성하라. 푸는 방법 가장 간단한 방법은 \[1, 1-000-000]인 배열을 나열하는 거겠지만, 문제는 2,000개 안에서 해결해야 하기에 불가능하다. 어렵게 생각하지 말고 단순하게 접근하면 된다. 우선, 1,000 * 1,000 = 1,000,000 이기 때문에 1,00…</description>
+  </item>
+  <item>
     <title>22967 구름다리</title>
     <link>https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/22967 구름다리.html</link>
     <guid isPermaLink="true">https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/22967 구름다리.html</guid>
@@ -64,6 +74,13 @@
     <description>서론 | https://neetcode.io/problems/lfu-cache/question?list=neetcode250 LFU 를 구현하라. 푸는 방법 자료형을 두 개를 운용해야 한다. (key, {value, freq, iterator} 를 들고 다니는 map 하나와 (freq, list&amp;lt;int&amp;gt;) 를 들고 다니는 map을 운용해야 한다. 전자를 A 후자를 B라고 하자. B는 freq 별로 해당하는 값이 무엇이 있는 지를 저장…</description>
   </item>
   <item>
+    <title>면접 후기</title>
+    <link>https://vackam.github.io/posts/Interview/26-11-16 면접 후기.html</link>
+    <guid isPermaLink="true">https://vackam.github.io/posts/Interview/26-11-16 면접 후기.html</guid>
+    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
+    <description>서론 면접 후기를 적어보자. 11/16에 17:00에 진행한 데이터 엔지니어 직군에 대해서 이야기 해보자. 본론 면접은 일대일로 진행되었다. 사실 다른 후기에서 다대일 면접이라고 해서 긴장을 많이 했는데, 보자마자 긴장이 풀렸다. 간단한 자기소개 이후 진성 면접이 시작됐다. 사실 시작한 지 15분 만에 탈락…</description>
+  </item>
+  <item>
     <title>Design Circular Queue</title>
     <link>https://vackam.github.io/posts/Study/NeetCode/Linked List/Design Circular Queue.html</link>
     <guid isPermaLink="true">https://vackam.github.io/posts/Study/NeetCode/Linked List/Design Circular Queue.html</guid>
@@ -71,13 +88,6 @@
     <category>ps</category>
     <category>Linked_List</category>
     <description>서론 | https://neetcode.io/problems/design-circular-queue/question?list=neetcode250 서큘러 큐를 만들어라. 푸는 방법 벡터를 하나 세운 다음에 적재를 얼마나 했는가 시작점이 어디인가 끝점이 어디인가 를 체크해가면서 나가면 아주 단순하게 풀 수 있다. 다음은 코드이다. class MyCircularQueue { public: vector&amp;lt;int&amp;gt; q; int start,…</description>
-  </item>
-  <item>
-    <title>면접 후기</title>
-    <link>https://vackam.github.io/posts/Interview/26-11-16 면접 후기.html</link>
-    <guid isPermaLink="true">https://vackam.github.io/posts/Interview/26-11-16 면접 후기.html</guid>
-    <pubDate>Mon, 16 Nov 2026 00:00:00 +0900</pubDate>
-    <description>서론 면접 후기를 적어보자. 11/16에 17:00에 진행한 데이터 엔지니어 직군에 대해서 이야기 해보자. 본론 면접은 일대일로 진행되었다. 사실 다른 후기에서 다대일 면접이라고 해서 긴장을 많이 했는데, 보자마자 긴장이 풀렸다. 간단한 자기소개 이후 진성 면접이 시작됐다. 사실 시작한 지 15분 만에 탈락…</description>
   </item>
   <item>
     <title>Reverse Linked List II</title>
@@ -169,14 +179,6 @@
     <category>Dapr</category>
     <category>MSA</category>
     <description>서론 Dapr(&apos;대퍼&apos;라고 읽는다고 한다), Distributed Application Runtime에 대해 알아보자. 마이크로 서비스 아키텍처에서 필요하며, event-driven 형식을 가지고 있다. 대충 한 번 알아보자. 본론 (그림 1. Dapr 개요, 출처: https://docs.dapr.io/overview/) 대퍼는 다음과 같은 형태로 되어있다. App 과 HTTP 또는 gRPC 통신을 통해 대…</description>
-  </item>
-  <item>
-    <title>Garbage Collection에 대해 알아보자</title>
-    <link>https://vackam.github.io/posts/Study/CS/Garbage Collection.html</link>
-    <guid isPermaLink="true">https://vackam.github.io/posts/Study/CS/Garbage Collection.html</guid>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 +0900</pubDate>
-    <category>공부</category>
-    <description>서론 메모리 관리 기법인 Garbage Collection(GC)에 대해 알아보자. 본론 정적 메모리는 프로그램이 stack으로 자신의 공간을 차지한다. 동적 메모리는 이와 다르게 생성 시에 자신의 자리를 만들며 heap으로 점점 자라게 된다. 그래서 이 동적 메모리를 관리하지 않게 되면 heap이 너무 많이 자라게 되어 segmetation f…</description>
   </item>
   <item>
     <title>클로저에 대해서</title>
