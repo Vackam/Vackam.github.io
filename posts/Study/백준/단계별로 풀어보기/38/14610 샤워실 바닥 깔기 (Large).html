@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>14610 샤워실 바닥 깔기 (Large) &mdash; devlog</title>
+    <meta name="description" content="서론 | https://acmicpc.net/problem/14601 2의 제곱수로 이루어진 정사각형 바닥을 2x2 기역자 타일을 배치하여 하수구 한 …">
+    <link rel="stylesheet" href="../../../../../style.css">
+    <link rel="alternate" type="application/rss+xml" title="devlog" href="../../../../../feed.xml">
+    <!-- 수식(MathJax)·코드 하이라이팅(highlight.js)은 실제로 쓰는 글에만 삽입됨 -->
+    <link rel="stylesheet" media="(prefers-color-scheme: light)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+
+  </head>
+  <body>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h1>14610 샤워실 바닥 깔기 (Large)</h1>
+    <p class="meta">2026-12-03 </p>
+
+    <hr>
+
+    <article>
+      <h1>서론</h1>
+<p class="indent">| https://acmicpc.net/problem/14601</p>
+<p class="indent">2의 제곱수로 이루어진 정사각형 바닥을 <code>2x2</code> 기역자 타일을 배치하여 하수구 한 칸을 제외하고 전부 채워라.</p>
+
+<h1>푸는 방법</h1>
+<p class="indent">귀납법으로 풀면 된다.</p>
+<p class="indent">우선 <code>2*2</code>에서 한 칸을 비운 채로 하는 것은 어떤 경우에서든지 가능하다.</p>
+<p class="indent"><code>4*4</code>에서도 문제에서 예제를 보면 무조건 가능합을 알 수 있다.(어느 칸에 하수구가 있든지 예제에서 방향만 바꾸면 되기에 가능하다.)</p>
+<p class="indent">그렇다면 <code>8*8</code>에서는 어떻게 될 것인가?</p>
+<p class="indent"><code>8*8</code>은 <code>4*4</code> 4개로 이루어져 있다. 그럼 하수구가 포함된 어떤 한 <code>4*4</code>칸(<code>a</code>)은 무조건 채워질 것이다. 나머지 3개(<code>b, c, d</code>)에 대해서, 순수하게 기역자 블럭을 가지고 <code>4*4</code>를 가득 채울 수는 없다. 즉, 하수구가 있는 칸을 제외한 <code>b, c, d</code>는 한 칸씩 빈 자리를 가지게 된다. </p>
+<p class="indent">이렇게 남는 칸을 기역자 형태로 모아주면 된다. 즉, <code>b, c, d</code>의 남는 칸을 가운데로 몰아서 기역자로 만들어 주고 해당 칸에 기역자 블럭을 넣어주면 남는 칸 없이 가득 채울 수 있게 된다.</p>
+<p class="indent">즉, 가짜 하수구의 개념을 만들어서 진행하면 된다. 이 가짜 하수구는 가운데에 모여있어야지 기역자 블럭의 형태가 되므로, 전체를 계속 4분면으로 나눠가면서 진행하면 해결할 수 있게 된다.</p>
+
+<p class="indent">다음은 코드이다.</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+
+using namespace std;
+
+int cnt = 1;
+
+bool is_in (int mx, int my,
+            int size,
+            int target_x, int target_y) {
+  // 사이즈가 맞는 지 확인
+  if (mx &lt;= target_x &amp;&amp; target_x &lt; mx + size &amp;&amp;
+    my &lt;= target_y &amp;&amp; target_y &lt; my + size
+  ) {
+    return true;
+  }
+
+  return false;
+}
+
+void dfs(int target_x, int target_y, // 배수구의 위치, 또는 배수구인 척 하는 친구
+         int mx, int my, // 현재 탐색하고자 하는 곳의 왼쪽 상단
+         int size, // 탐색하고 있는 크기
+         vector&lt;vector&lt;int&gt;&gt;&amp; result) {
+  
+  if (size == 2) {
+    // 2일 때는 확실하게 하고 빠지기
+    int my_counter = cnt++;
+
+    for (int i=mx; i&lt;mx+2; ++i) {
+      for (int j=my; j&lt;my+2; ++j) {
+        if (i == target_x &amp;&amp; j == target_y) continue;
+        result[i][j] = my_counter;
+      }
+    }
+
+    return;
+  }
+
+  // 나머지 경우들
+  // target_x와 target_y가 포함된 공간은 그대로 주고
+  // 아닌 사분면은 강제로 취직시킨다.
+  // 1사분면 - 왼쪽 아래
+  // 2사분면 - 오른쪽 아래
+  // 3사분면 - 오른쪽 위 
+  // 4사분면 - 왼쪽 위
+  
+  int new_size = size / 2;
+  int garbage = cnt++; 
+  if (is_in(mx + new_size, my, new_size, target_x, target_y)) {
+    // 1사분면 참
+    dfs(target_x, target_y, mx + new_size, my, new_size, result); 
+  } else {
+    // 1사분면 거짓
+    result[mx + new_size][my + new_size -1] = garbage;
+    dfs(mx + new_size, my + new_size - 1, mx + new_size , my, new_size, result); 
+
+  }
+
+  if (is_in(mx, my, new_size, target_x, target_y)) {
+    // 2사분면 참
+    dfs(target_x, target_y, mx, my, new_size, result); 
+  } else {
+    // 2사분면 거짓
+    result[mx + new_size - 1][my + new_size -1] = garbage;
+    dfs(mx + new_size - 1, my + new_size - 1, mx , my, new_size, result); 
+  }
+
+  if (is_in(mx, my + new_size, new_size, target_x, target_y)) {
+    // 3사분면 참
+    dfs(target_x, target_y, mx, my + new_size, new_size, result); 
+  } else {
+    // 3사분면 거짓
+    result[mx + new_size - 1][my + new_size] = garbage;
+    dfs(mx + new_size -1, my + new_size, mx , my + new_size, new_size, result); 
+  }
+
+  if (is_in(mx + new_size, my + new_size, new_size, target_x, target_y)) {
+    // 4사분면 참
+    dfs(target_x, target_y, mx + new_size, my + new_size, new_size, result); 
+  } else {
+    // 4사분면 거짓
+    result[mx + new_size][my + new_size] = garbage;
+    dfs(mx + new_size, my + new_size, mx + new_size , my + new_size, new_size, result); 
+  }
+}
+
+int main() {
+  int n; cin &gt;&gt; n;
+  int x, y; cin &gt;&gt; x &gt;&gt; y;
+
+  int width = 1 &lt;&lt; n;
+
+  vector&lt;vector&lt;int&gt;&gt; result(width, vector&lt;int&gt;(width, 0));
+
+  int row = width-y;
+  int col = x - 1;
+
+  result[row][col] = -1;
+
+  dfs(row, col, 0, 0, width, result);
+
+  for (const auto&amp; a : result) {
+    for (const auto&amp; b : a) {
+      printf("%d ", b);
+    }
+    cout &lt;&lt; "\n";
+  }
+
+  return 0;
+}
+</code></pre>
+<h1>결론</h1>
+<p class="indent">천천히 패턴 파악하고 기역자 스스로는 무조건 한 칸이 빈다는 것을 인지하면 빠르게 풀 수 있는 문제이다.</p>
+<p class="indent">저 괴랄한 dfs 4개의 if문을 AI에게 물어보니 for문 하나로 정리할 수 있다는데, 그걸 보고 이해를 못하겠어서 수정하지 못했다.</p>
+
+    </article>
+
+    <hr>
+
+    <nav class="post-nav"><span><a href="../../../../../posts/Study/백준/단계별로 풀어보기/38/15311 약 팔기.html">15311 약 팔기 &rarr;</a></span><span></span></nav>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h2 class="comments-title">댓글</h2>
+<script src="https://giscus.app/client.js"
+        data-repo="Vackam/Vackam.github.io"
+        data-repo-id="R_kgDOTIL-IA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTIL-IM4DBtJ_"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="ko"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+  </body>
+</html>

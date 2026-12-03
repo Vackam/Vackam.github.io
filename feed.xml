@@ -7,6 +7,13 @@
   <language>ko</language>
   <atom:link href="https://vackam.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>14610 샤워실 바닥 깔기 (Large)</title>
+    <link>https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/14610 샤워실 바닥 깔기 (Large).html</link>
+    <guid isPermaLink="true">https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/14610 샤워실 바닥 깔기 (Large).html</guid>
+    <pubDate>Thu, 03 Dec 2026 00:00:00 +0900</pubDate>
+    <description>서론 | https://acmicpc.net/problem/14601 2의 제곱수로 이루어진 정사각형 바닥을 2x2 기역자 타일을 배치하여 하수구 한 칸을 제외하고 전부 채워라. 푸는 방법 귀납법으로 풀면 된다. 우선 2*2 에서 한 칸을 비운 채로 하는 것은 어떤 경우에서든지 가능하다. 4*4 에서도 문제에서 예제를 보면 무조건 가능합을 알 …</description>
+  </item>
+  <item>
     <title>15311 약 팔기</title>
     <link>https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/15311 약 팔기.html</link>
     <guid isPermaLink="true">https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/38/15311 약 팔기.html</guid>
@@ -179,14 +186,6 @@
     <category>Dapr</category>
     <category>MSA</category>
     <description>서론 Dapr(&apos;대퍼&apos;라고 읽는다고 한다), Distributed Application Runtime에 대해 알아보자. 마이크로 서비스 아키텍처에서 필요하며, event-driven 형식을 가지고 있다. 대충 한 번 알아보자. 본론 (그림 1. Dapr 개요, 출처: https://docs.dapr.io/overview/) 대퍼는 다음과 같은 형태로 되어있다. App 과 HTTP 또는 gRPC 통신을 통해 대…</description>
-  </item>
-  <item>
-    <title>클로저에 대해서</title>
-    <link>https://vackam.github.io/posts/Study/CS/클로저에 대해서.html</link>
-    <guid isPermaLink="true">https://vackam.github.io/posts/Study/CS/클로저에 대해서.html</guid>
-    <pubDate>Thu, 29 Oct 2026 00:00:00 +0900</pubDate>
-    <category>공부</category>
-    <description>서론 클로저에 대해서 알아보자. 언어 클로저(Clojure)가 아니고, 클로저(Closure)이다. 언어는 함수형 언어의 정석이라서 다음에 게시글로 함께 공부해보도록 하자. 본론 함수를 작성할 때, 함수 안에 함수를 정의하는 경우가 있다. 이 경우 대부분 함수 내부 동작을 간단하게 하려고 하는 경우가 대부분이지…</description>
   </item>
 </channel>
 </rss>
