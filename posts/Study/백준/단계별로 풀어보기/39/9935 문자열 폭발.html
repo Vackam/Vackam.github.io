@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>9935 문자열 폭발 &mdash; devlog</title>
+    <meta name="description" content="서론 | https://acmicpc.net/problem/9935 문자열을 폭발시켜서 남는 문자열을 찾아보자. 푸는 방법 얼마나 효율적이게 찾…">
+    <link rel="stylesheet" href="../../../../../style.css">
+    <link rel="alternate" type="application/rss+xml" title="devlog" href="../../../../../feed.xml">
+    <!-- 수식(MathJax)·코드 하이라이팅(highlight.js)은 실제로 쓰는 글에만 삽입됨 -->
+    <link rel="stylesheet" media="(prefers-color-scheme: light)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+
+  </head>
+  <body>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h1>9935 문자열 폭발</h1>
+    <p class="meta">2026-12-11 <span class="tag">백준</span><span class="tag">ps</span><span class="tag">단계별로_풀어보기</span></p>
+
+    <hr>
+
+    <article>
+      <h1>서론</h1>
+<p class="indent">| https://acmicpc.net/problem/9935</p>
+<p class="indent">문자열을 폭발시켜서 남는 문자열을 찾아보자.</p>
+
+<h1>푸는 방법</h1>
+<p class="indent">얼마나 효율적이게 찾는 지가 중요하다. 특히 처음에는 폭탄이 아니었다가 다른 폭탄이 터짐으로 폭탄이 되는 경우를 어떻게 처리하는 지가 중요하다.</p>
+
+<p class="indent">코드는 단순하다. 정답 문자를 하나씩 넣다가 넣은 문자가</p>
+<ol>
+<li>폭탄의 길이보다 크고</li>
+<li>폭탄의 마지막 문자와 동일하며</li>
+<li>해당 부분이 폭탄인 지 검사하면</li>
+</ol>
+<p class="indent">제거하면 된다.</p>
+
+<p class="indent">다음은 코드이다.</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+
+using namespace std;
+
+int main() {
+  string s, t; cin &gt;&gt; s &gt;&gt; t;
+  int m = t.size();
+
+  string r; r.reserve(s.size());
+
+  for (auto c : s) {
+    r.push_back(c);
+    if (r.size() &gt;= m &amp;&amp; // target의 크기보다 크면서
+      c == t[m-1] &amp;&amp; // 끝의 글자가 똑같고
+      r.compare(r.size()-m, m, t) == 0 // 그것이 폭탄과 동일하면
+    ) {
+      r.resize(r.size() - m); // 바꾼다.
+    }
+  }
+
+  cout &lt;&lt; (r.empty() ? "FRULA" : r);
+
+  return 0;
+}
+</code></pre>
+
+<h1>결론</h1>
+<p class="indent">처음에 계속 원상복귀 하면서 했는데, 시간초과로 끝났다. 항상 시간을 생각하도록 하자.</p>
+
+    </article>
+
+    <hr>
+
+    
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h2 class="comments-title">댓글</h2>
+<script src="https://giscus.app/client.js"
+        data-repo="Vackam/Vackam.github.io"
+        data-repo-id="R_kgDOTIL-IA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTIL-IM4DBtJ_"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="ko"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+  </body>
+</html>
