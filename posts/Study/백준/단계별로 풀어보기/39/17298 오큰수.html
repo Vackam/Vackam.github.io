@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17298 오큰수 &mdash; devlog</title>
+    <meta name="description" content="서론 | https://acmicpc.net/problem/17298 자기 자신보다 큰 오른쪽 수 중 가장 빠른 것을 가져와라. 푸는 방법 아주 단순하…">
+    <link rel="stylesheet" href="../../../../../style.css">
+    <link rel="alternate" type="application/rss+xml" title="devlog" href="../../../../../feed.xml">
+    <!-- 수식(MathJax)·코드 하이라이팅(highlight.js)은 실제로 쓰는 글에만 삽입됨 -->
+    <link rel="stylesheet" media="(prefers-color-scheme: light)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+
+  </head>
+  <body>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h1>17298 오큰수</h1>
+    <p class="meta">2026-12-14 <span class="tag">ps</span><span class="tag">단계별로_풀어보기</span><span class="tag">백준</span></p>
+
+    <hr>
+
+    <article>
+      <h1>서론</h1>
+
+<p class="indent">| https://acmicpc.net/problem/17298</p>
+<p class="indent">자기 자신보다 큰 오른쪽 수 중 가장 빠른 것을 가져와라.</p>
+
+<h1>푸는 방법</h1>
+<p class="indent">아주 단순하게 자기 위치부터 그 다음을 탐색하면 풀리긴 한다. 하지만, <code>O(n^2)</code>이기에 시간 초과가 난다.</p>
+
+<p class="indent">그래서 스택을 사용해서 풀어야 한다. 스택에는 주어진 배열의 인덱스가 저장되고, 이 인덱스들은 아직 자신보다 큰 값을 찾지 못한 값들이다.</p>
+
+<p class="indent">배열을 탐색하면서 다음과 같은 행위를 해준다.</p>
+<ol>
+<li>현재 탐색하는 값이 스택-값보다 크다면 해당하는 곳에 정답을 적는다</li>
+<li>만약 작다면 해당 위치도 스택에 넣고 다음을 본다.</li>
+</ol>
+
+<p class="indent">한 번의 탐색으로 바로 할 수 있도록 하는 것이 관건이다.</p>
+
+<p class="indent">다음은 코드이다.</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+
+using namespace std;
+
+int main() {
+  int n; cin &gt;&gt; n;
+
+  ios::sync_with_stdio(false); cin.tie(nullptr);
+
+  vector&lt;int&gt; v(n), ans(n, -1);
+
+  for (int i=0; i&lt;n; ++i) cin &gt;&gt; v[i];
+  
+  vector&lt;int&gt; st;
+  st.reserve(n);
+  for (int i=0; i&lt;n; ++i) {
+    while (!st.empty() &amp;&amp; v[st.back()] &lt; v[i]) {
+      ans[st.back()] = v[i];
+      st.pop_back();
+    }
+    st.push_back(i);
+  }
+
+  for (int i=0; i&lt;n; ++i) cout &lt;&lt; ans[i] &lt;&lt; ' ';
+
+  return 0;
+}
+</code></pre>
+
+<p class="indent">ans 배열을 두는 것이 핵심이다.</p>
+
+<h1>결론</h1>
+<p class="indent">처음에는 <code>O(n^2)</code>으로 접근했다. 당연히 망했고, 다른 방식들을 생각하면서 해당 방법을 알게 되어서 풀 수 있게 되었다.</p>
+<p class="indent">이렇게 특정 기법이 필요한 것들은 빠르게 답지를 보는 것도 중요한 것 같다.</p>
+
+    </article>
+
+    <hr>
+
+    <nav class="post-nav"><span><a href="../../../../../posts/Study/백준/단계별로 풀어보기/39/9935 문자열 폭발.html">9935 문자열 폭발 &rarr;</a></span><span></span></nav>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h2 class="comments-title">댓글</h2>
+<script src="https://giscus.app/client.js"
+        data-repo="Vackam/Vackam.github.io"
+        data-repo-id="R_kgDOTIL-IA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTIL-IM4DBtJ_"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="ko"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+  </body>
+</html>
