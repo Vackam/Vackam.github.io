@@ -7,6 +7,16 @@
   <language>ko</language>
   <atom:link href="https://vackam.github.io/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>17299 오등큰수</title>
+    <link>https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/39/17299 오등큰수.html</link>
+    <guid isPermaLink="true">https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/39/17299 오등큰수.html</guid>
+    <pubDate>Thu, 17 Dec 2026 00:00:00 +0900</pubDate>
+    <category>ps</category>
+    <category>백준</category>
+    <category>단계별로_풀어보기</category>
+    <description>서론 | https://acmicpc.net/problem/17299 오큰수에서 빈도를 기준으로 한 오큰수를 구하라. 푸는 방법 17298 오큰수 와 동일하게 풀되, 기준을 빈도로 바꾸면 된다. 다음은 코드이다. #include &amp;lt;bits/stdc++.h&amp;gt; using namespace std; int main() { int n; cin &amp;gt;&amp;gt; n; vector&amp;lt;int&amp;gt; result(n, -1); unordered_map&amp;lt;int, int&amp;gt; m; vector&amp;lt;int&amp;gt; a…</description>
+  </item>
+  <item>
     <title>17298 오큰수</title>
     <link>https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/39/17298 오큰수.html</link>
     <guid isPermaLink="true">https://vackam.github.io/posts/Study/백준/단계별로 풀어보기/39/17298 오큰수.html</guid>
@@ -178,15 +188,6 @@
     <category>ps</category>
     <category>two_pointer</category>
     <description>서론 | https://neetcode.io/problems/sqrtx/question 제곱근을 찾아보자. 푸는 방법 만들어진 함수를 사용하는 것이 제일 좋다. 그게 아니라면, 매개변수를 이용한 binary search가 가능한 방법이다. 자주 나오는 포인트인데, binary search를 하되, 실제 판별하는 기준은 해당 값이 아니라 어떤 함수를 거친 값이라는 점이다.…</description>
-  </item>
-  <item>
-    <title>Guess Number Higher Or Lower</title>
-    <link>https://vackam.github.io/posts/Study/NeetCode/Two Pointer/Guess Number Higher Or Lower.html</link>
-    <guid isPermaLink="true">https://vackam.github.io/posts/Study/NeetCode/Two Pointer/Guess Number Higher Or Lower.html</guid>
-    <pubDate>Tue, 03 Nov 2026 00:00:00 +0900</pubDate>
-    <category>ps</category>
-    <category>two_pointer</category>
-    <description>서론 | https://neetcode.io/problems/guess-number-higher-or-lower/question 숫자를 맞춰보자. 푸는 방법 이미 구현되어 있는 guess(int num) 을 통해 binary search를 구현하여 풀면 된다. 다음은 코드이다. class Solution { public: int guessNumber(int n) { int s = 0, e = n; while (s &amp;lt; e) { int mid = (s + e) / 2; int a = guess(mid); if (a == 0) { return mid; } else i…</description>
   </item>
 </channel>
 </rss>

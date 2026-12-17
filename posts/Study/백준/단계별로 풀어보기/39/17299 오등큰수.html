@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>17299 오등큰수 &mdash; devlog</title>
+    <meta name="description" content="서론 | https://acmicpc.net/problem/17299 오큰수에서 빈도를 기준으로 한 오큰수를 구하라. 푸는 방법 17298 오큰수 와 동일…">
+    <link rel="stylesheet" href="../../../../../style.css">
+    <link rel="alternate" type="application/rss+xml" title="devlog" href="../../../../../feed.xml">
+    <!-- 수식(MathJax)·코드 하이라이팅(highlight.js)은 실제로 쓰는 글에만 삽입됨 -->
+    <link rel="stylesheet" media="(prefers-color-scheme: light)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github.min.css">
+<link rel="stylesheet" media="(prefers-color-scheme: dark)"
+      href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/github-dark.min.css">
+
+  </head>
+  <body>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h1>17299 오등큰수</h1>
+    <p class="meta">2026-12-17 <span class="tag">ps</span><span class="tag">백준</span><span class="tag">단계별로_풀어보기</span></p>
+
+    <hr>
+
+    <article>
+      <h1>서론</h1>
+
+<p class="indent">| https://acmicpc.net/problem/17299</p>
+<p class="indent">오큰수에서 빈도를 기준으로 한 오큰수를 구하라.</p>
+
+<h1>푸는 방법</h1>
+<p class="indent"><a href="../../../../../posts/Study/백준/단계별로 풀어보기/39/17298 오큰수.html">17298 오큰수</a>와 동일하게 풀되, 기준을 빈도로 바꾸면 된다.</p>
+
+<p class="indent">다음은 코드이다.</p>
+<pre><code class="language-cpp">#include &lt;bits/stdc++.h&gt;
+
+using namespace std;
+
+int main() {
+  
+  int n; cin &gt;&gt; n;
+  vector&lt;int&gt; result(n, -1);
+
+  unordered_map&lt;int, int&gt; m;
+  vector&lt;int&gt; arr;
+
+  for (int i=0; i&lt;n; ++i) {
+    int a; cin &gt;&gt; a;
+    m[a]++;
+
+    arr.push_back(a);
+  }
+
+  vector&lt;int&gt; mapper(n, 0);
+  for (int i=0; i&lt;n; ++i) {
+    mapper[i] = m[arr[i]];
+  }
+  // mapper는 그 자리에 있는 놈의 빈도수를 뜻한다.
+
+  stack&lt;int&gt; st; // 인덱스 저장용 
+  for (int i=0; i&lt;n; ++i) {
+    int target = mapper[i]; // 이 녀석이 기준이니까 얘로 봐야 함.
+    while (!st.empty() &amp;&amp; mapper[st.top()] &lt; target) {
+      result[st.top()] = arr[i];
+      st.pop();
+    }
+    
+    st.push(i);
+  }
+
+  for (const auto a : result) {
+    cout &lt;&lt; a &lt;&lt; " ";
+  }
+
+  return 0;
+}
+</code></pre>
+
+<h1>결론</h1>
+<p class="indent">대리 변수가 너무 많아서 헷갈렸다. 이거를 함수화 해서 풀면 보기에는 아주 예쁘게 만들 수 있을 것 같다.</p>
+
+    </article>
+
+    <hr>
+
+    <nav class="post-nav"><span><a href="../../../../../posts/Study/백준/단계별로 풀어보기/39/17298 오큰수.html">17298 오큰수 &rarr;</a></span><span></span></nav>
+
+    <p><a href="../../../../../posts.html">&larr; back</a></p>
+
+    <h2 class="comments-title">댓글</h2>
+<script src="https://giscus.app/client.js"
+        data-repo="Vackam/Vackam.github.io"
+        data-repo-id="R_kgDOTIL-IA"
+        data-category="Announcements"
+        data-category-id="DIC_kwDOTIL-IM4DBtJ_"
+        data-mapping="pathname"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="preferred_color_scheme"
+        data-lang="ko"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script>
+
+
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+<script>hljs.highlightAll();</script>
+
+  </body>
+</html>
